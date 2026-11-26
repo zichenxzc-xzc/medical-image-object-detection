@@ -1,4 +1,5 @@
 # Medical Image Object Detection Model
+> **Note:** This repository is currently being updated. Full source code, dataset preprocessing scripts, and model weights will be added shortly.
 
 ## Project Overview
 A YOLOv5su-based object detection model trained and tested on medical image (abdominal CT scans) dataset to detect 14 classes of medical abnormalities.
