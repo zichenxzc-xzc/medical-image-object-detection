@@ -1,36 +1,66 @@
-# Medical Image Object Detection Model
-> **Note:** This repository is currently being updated. Full source code, dataset preprocessing scripts, and model weights will be added shortly.
+# Chest X-Ray Abnormality Detection with YOLOv5
+Detects 14 kinds of thoracic abnormality on chest X-rays from the VinDr-CXR dataset, 
+using a YOLOv5su model trained with Ultralytics.
+Built at Huiying Medical Technology, summer 2026.
 
 ## Project Overview
 A YOLOv5su-based object detection model trained and tested on medical image (abdominal CT scans) dataset to detect 14 classes of medical abnormalities.
 
-## Performance Metrics
+![Training curves](results/results.png)
+
+## Overview
+- **Task:** multi-class object detection (bounding boxes) on chest radiographs
+- **Data:** VinDr-CXR, resized to 640x640; 15,000 annotated training images split 90/10 -> 13,500 train / 1,500 val
+- **Model:** YOLOv5su (Ultralytics), SGD, lr0 = 0.005, batch 16, early stopping (patience 30)
+- **Training time:** 8.6 h on a single GPU
+
+## Results (best model, validation set)
 | Metric | Value |
 |--------|-------|
-| mAP50  | 0.324 |
-| mAP50-95  | 0.164 |
+| mAP@50  | 0.324 |
+| mAP@50-95  | 0.164 |
 | Precision  | 0.365 |
 | Recall  | 0.371 |
-| Classes  | 14 |
-| Training Images  | 13,500 |
-| Validation Images  | 1,500 |
-| Epochs Completed  | 150 (early stopped at 110) |
-| Training Time  | 8.59 hours |
+| Best epoch | 110 (early stopped at 140 / 150) |
 
-### Per-Class Performance
-| Class | Instances | mAP50 |
-|--------|-------|-----|
-| Aortic enlargement  | | 0.658 |
-| Atelectasis  | |0.276 |
-| Calcification  || 0.143 |
-| Cardiomegaly  | 0.67 |
+### Per-Class mAP@50
+| Class | mAP@50 |
+|--------|-------|
+| Aortic enlargement  | 0.658 |
+| Atelectasis  |0.276 |
+| Calcification  | 0.143 |
+| Cardiomegaly  | 0.670 |
 | Consolidation  | 0.291 |
 | ILD  | 0.346 |
 | Infiltration  | 0.276 |
 | Lung Opacity | 0.295 |
 | Nodule/Mass | 0.288 |
 | Other lesion | 0.165 |
-| Pleural effusion | 0.42 |
+| Pleural effusion | 0.420 |
 | Pleural thickening | 0.285 |
 | Pneumothorax | 0.144 |
-| Pulmonary fibrosis | 0.28 |
+| Pulmonary fibrosis | 0.280 |
+
+### Experiments
+| Run | Model | Max epochs | lr0 | Best mAP@50-95 |
+|---|---|---|---|---|
+| exp-5 | YOLOv5su | 50 | 0.01 | 0.154|
+| exp-6 | YOLOv5su | 150 | 0.005 | **0.157** (final eval 0.164) |
+| exp-7 | YOLOv5mu | 200 | 0.003 | 0.158 |
+
+**Takeaways:** large, high-contrast findings (cardiomegaly, aortic enlargement) are detected
+well; small or rare findings (calcification, pneumothorax) are the main weakness. A larger
+model (v5m) and heavier augmentation (mixup, copy-paste) gave almost no gain, which suggests
+the bottleneck is class imbalance and label noise rather than model capacity.
+
+## Repository structure
+```
+src/
+  split_train_val.py
+  train.py
+  train_yolov5m.py
+  object_detection_app.py
+  exploreDS.ipynb
+configs/vindr_yolo.yaml
+results/
+```
