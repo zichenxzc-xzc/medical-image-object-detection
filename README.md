@@ -24,22 +24,16 @@ A YOLOv5su-based object detection model trained and tested on medical image (abd
 | Best epoch | 110 (early stopped at 140 / 150) |
 
 ### Per-Class mAP@50
-| Class | mAP@50 |
-|--------|-------|
-| Aortic enlargement  | 0.658 |
-| Atelectasis  |0.276 |
-| Calcification  | 0.143 |
-| Cardiomegaly  | 0.670 |
-| Consolidation  | 0.291 |
-| ILD  | 0.346 |
-| Infiltration  | 0.276 |
-| Lung Opacity | 0.295 |
-| Nodule/Mass | 0.288 |
-| Other lesion | 0.165 |
-| Pleural effusion | 0.420 |
-| Pleural thickening | 0.285 |
-| Pneumothorax | 0.144 |
-| Pulmonary fibrosis | 0.280 |
+| Class | mAP@50 | Class | mAP@50 |
+|--------|-------|------|------|
+| Aortic enlargement  | 0.658 | Lung Opacity | 0.295 |
+| Atelectasis  |0.276 | Nodule/Mass | 0.288 |
+| Calcification  | 0.143 | Other lesion | 0.165 |
+| Cardiomegaly  | 0.670 | Pleural effusion | 0.420 |
+| Consolidation  | 0.291 | Pleural thickening | 0.285 |
+| ILD  | 0.346 | Pneumothorax | 0.144 |
+| Infiltration  | 0.276 | Pulmonary fibrosis | 0.280 |
+
 
 ### Experiments
 | Run | Model | Max epochs | lr0 | Best mAP@50-95 |
@@ -56,11 +50,19 @@ the bottleneck is class imbalance and label noise rather than model capacity.
 ## Repository structure
 ```
 src/
-  split_train_val.py
-  train.py
-  train_yolov5m.py
-  object_detection_app.py
-  exploreDS.ipynb
-configs/vindr_yolo.yaml
-results/
+  split_train_val.py       # 90/10 train/val split
+  train.py                  # YOLOv5su training (exp-6 settings)
+  train_yolov5m.py          # YOLOv5mu run with heavier augmentation (exp-7)
+  object_detection_app.py    # Gradio web demo for inference
+  exploreDS.ipynb            # dataset exploration
+configs/vindr_yolo.yaml      # dataset config (14 classes)
+results/                     # training curves, PR/F1 curves, confusion matrix, metrics CSV
 ```
+
+## Not included in this repository
+- Dataset
+- Model weights: not released, because they were trained on the licensed dataset.
+- Sample predictions: prediction images are omitted because they contain dataset X-rays.
+
+## Acknowledgements
+VinDr-CXR, Ultralytics YOLO, Huiying Medical Technology
