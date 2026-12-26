@@ -60,9 +60,11 @@ results/                     # training curves, PR/F1 curves, confusion matrix, 
 ```
 
 ## Not included in this repository
-- Dataset
-- Model weights: not released, because they were trained on the licensed dataset.
-- Sample predictions: prediction images are omitted because they contain dataset X-rays.
+Dataset images, labels, model weights and prediction images are not included,
+because the VinDr-CXR dataset is under a restricted license.
 
 ## Acknowledgements
-VinDr-CXR, Ultralytics YOLO, Huiying Medical Technology
+- Dataset: Nguyen et al., "VinDr-CXR," *Scientific Data*, 2022
+- Framework: Ultralytics YOLO
+- Completed during my internship at Huiying Medical Technology (2026)
+
