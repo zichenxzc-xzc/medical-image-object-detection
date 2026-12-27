@@ -54,7 +54,6 @@ src/
   train.py                  # YOLOv5su training (exp-6 settings)
   train_yolov5m.py          # YOLOv5mu run with heavier augmentation (exp-7)
   object_detection_app.py    # Gradio web demo for inference
-  exploreDS.ipynb            # dataset exploration
 configs/vindr_yolo.yaml      # dataset config (14 classes)
 results/                     # training curves, PR/F1 curves, confusion matrix, metrics CSV
 ```
