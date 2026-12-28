@@ -36,7 +36,7 @@ demo = gr.Interface(
     title="Chest X-Ray Abnormality Detection (YOLOv5su)",
     description="Upload a chest X-ray to detect and localize 14 types of thoracic abnormality.",
     theme="soft",
-    flagging_mode="never",
+    allow_flagging="never",
 )
 
 if __name__ == "__main__":
