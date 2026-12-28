@@ -1,10 +1,7 @@
 # Chest X-Ray Abnormality Detection with YOLOv5
 Detects 14 kinds of thoracic abnormality on chest X-rays from the VinDr-CXR dataset, 
 using a YOLOv5su model trained with Ultralytics.
-Built at Huiying Medical Technology, summer 2026.
-
-## Project Overview
-A YOLOv5su-based object detection model trained and tested on medical image (abdominal CT scans) dataset to detect 14 classes of medical abnormalities.
+Self-directed learning project completed during my internship at Huiying Medical Technology, summer 2026.
 
 ![Training curves](results/results.png)
 
@@ -63,6 +60,14 @@ src/
   object_detection_app.py    # Gradio web demo for inference
 configs/vindr_yolo.yaml      # dataset config (14 classes)
 results/                     # training curves, PR/F1 curves, confusion matrix, metrics CSV
+```
+
+## Usage
+```bash
+pip install -r requirements.txt
+python src/split_train_val.py        # set DATA_DIR first
+python src/train.py                  # set the dataset path in configs/vindr_yolo.yaml
+python src/object_detection_app.py   # needs trained weights at weights/best.pt
 ```
 
 ## Not included in this repository
