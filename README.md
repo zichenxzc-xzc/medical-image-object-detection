@@ -34,7 +34,6 @@ A YOLOv5su-based object detection model trained and tested on medical image (abd
 | ILD  | 0.346 | Pneumothorax | 0.144 |
 | Infiltration  | 0.276 | Pulmonary fibrosis | 0.280 |
 
-
 ### Experiments
 | Run | Model | Max epochs | lr0 | Best mAP@50-95 |
 |---|---|---|---|---|
@@ -46,6 +45,14 @@ A YOLOv5su-based object detection model trained and tested on medical image (abd
 well; small or rare findings (calcification, pneumothorax) are the main weakness. A larger
 model (v5m) and heavier augmentation (mixup, copy-paste) gave almost no gain, which suggests
 the bottleneck is class imbalance and label noise rather than model capacity.
+
+## Demo
+![Web demo detecting pleural effusion](results/demo.png)
+
+*Gradio web demo (`src/object_detection_app.py`) running the trained model on an external
+test X-ray. Not for clinical use.*
+*Image: Vivek Pai, [Radiopaedia.org](https://radiopaedia.org/cases/pleural-effusion-7), CC BY-NC-SA 3.0.
+Boxes and labels added by the model.*
 
 ## Repository structure
 ```
@@ -67,3 +74,6 @@ because the VinDr-CXR dataset is under a restricted license.
 - Framework: Ultralytics YOLO
 - Completed during my internship at Huiying Medical Technology (2026)
 
+## Disclaimer
+This is a personal learning project, not a clinical tool. The model has not been validated
+for medical use and must not be used for diagnosis.
